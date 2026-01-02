@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+
+:root {
+  /* --- ESSENTIALS EARTHY PALETTE --- */
+  
+  /* Main Background: Warm Oatmeal / Concrete Beige */
+  --bg-primary: #D9D0C5;
+  
+  /* Secondary Background / Main Text: Deep Earth / Espresso Brown */
+  --bg-secondary: #42362F;
+  
+  /* Text Colors */
+  --text-primary: #42362F;
+  --text-secondary: #D9D0C5;
+  
+  /* Accent: Muted Clay / Taupe */
+  --accent: #8C7B70;
+}
+
+/* --- BASE STYLES --- */
+body {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden; /* Prevents horizontal scrollbar */
+}
+
+/* --- FONT CLASSES --- */
+.font-ocr {
+  font-family: 'OCR A Extended', monospace;
+}
+
+.font-bn {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* --- GLOBAL FILM GRAIN EFFECT --- */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.08; /* Subtle texture */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* --- SMOOTH SCROLLING --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- SELECTION COLOR (Highlighting Text) --- */
+::selection {
+  background: var(--accent);
+  color: white;
+}
